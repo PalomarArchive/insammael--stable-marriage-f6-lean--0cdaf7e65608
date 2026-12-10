@@ -1,0 +1,1 @@
+'StableMarriageF6Order.max_stable_matchings_six' depends on axioms: [propext, Classical.choice, Quot.sound]

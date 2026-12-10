@@ -1,4 +1,0 @@
-2026-12-10 21:30:01 KST — after docstring revision (CHALLENGE_REVIEW_KO.md).
-Method: diff of Challenge.lean vs Solution.lean from the line '@[expose] public section' on.
-Result: the only differing lines are the two proof bodies (Challenge: 'sorry'; Solution: proofs). All definitions, docstrings and theorem statements are identical.
-Also: with all comments stripped, Challenge.lean and Solution.lean are code-identical to their pre-revision versions (statements and definition bodies unchanged).

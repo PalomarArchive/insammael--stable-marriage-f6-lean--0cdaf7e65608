@@ -5,9 +5,10 @@ cd "$(dirname "$0")"
 lake exe cache get
 lake build
 lake lean Lean/Audit/ReviewerCheck.lean
-cat > /tmp/f6_solution_axioms.lean <<'LEAN'
+T=$(mktemp -d)
+cat > "$T/solution_axioms.lean" <<'LEAN'
 import Solution
-#print axioms StableMarriageF6Order.exists_profile_with_48_stable_matchings
-#print axioms StableMarriageF6Order.execution_totalAntichains_le_48
+#print axioms StableMarriageF6Order.max_stable_matchings_six
 LEAN
-lake env lean /tmp/f6_solution_axioms.lean
+lake env lean "$T/solution_axioms.lean"
+scripts/palomar_precheck.sh

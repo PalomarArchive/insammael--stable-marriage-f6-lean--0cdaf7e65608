@@ -2,10 +2,13 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "StableMarriageF6Order.exists_profile_with_48_stable_matchings",
-    "StableMarriageF6Order.execution_totalAntichains_le_48"
+    "StableMarriageF6Order.max_stable_matchings_six"
   ],
   "definition_names": [],
-  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
   "enable_nanoda": true
 }

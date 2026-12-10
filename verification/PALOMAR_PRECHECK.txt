@@ -1,7 +1,7 @@
-PASS   1 every .lean starts with module and has <=10000 lines (      16 files)
-PASS   2 Challenge      143 lines,     7414 bytes (limit 1000/100KiB)
+PASS   1 every .lean starts with module and has <=10000 lines (      23 files)
+PASS   2 Challenge       43 lines,     1708 bytes (limit 1000/100KiB)
 PASS   3 Challenge imports: import Mathlib 
-PASS   4 forbidden tokens: 0; sorry only in Challenge (count 2, the two theorems)
+PASS   4 forbidden tokens: 0; sorry only in Challenge (count 1, the one theorem)
 PASS   5 Solution axioms = {propext, Classical.choice, Quot.sound}
 PASS   6 lean-toolchain 'leanprover/lean4:v4.36.0' == Mathlib's (fc4f59e5)
 PASS   7 comparator.json keys/definition_names

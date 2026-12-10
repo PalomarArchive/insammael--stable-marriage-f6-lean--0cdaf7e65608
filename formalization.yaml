@@ -1,18 +1,18 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
-# formalization.yaml v0.4.
+# formalization.yaml v0.4. Values marked TODO_USER are to be filled in by the author before submission.
 version: "v0.4"
 
 project:
-  name: "Order-six stable marriage: the lower bound f(6) >= 48 and the poset bound behind f(6) <= 48"
+  name: "The maximum number of stable matchings for six men and six women is 48"
   description: >-
-    A Lean formalization of two results about the maximum number f(6) of stable matchings of a strict
-    complete preference profile with six men and six women. (1) Unconditional lower bound: an explicit
-    profile (the instance DS_3 of Benjamin, Converse and Krieger) with at least 48 stable matchings,
-    checked by kernel decide. (2) Conditional upper-bound core: a finite poset of rotations with male
-    supports of at most six men, shared-man comparability (HSHARE) and the convex-execution hypothesis
-    (HEXEC, Lemma 2.1 with the token model of Lemma 2.2 of the paper) has at most 48 antichains.
-    The correspondence between stable matchings and antichains of the rotation poset is not formalized,
-    so f(6) = 48 is not stated end to end.
+    A Lean formalization of f(6) = 48: among all strict complete preference profiles with six men and six
+    women the greatest number of stable matchings is 48. The upper bound is proved through the lattice
+    structure of the stable matchings: they form a finite distributive lattice (ordered by the men's
+    ranks); by Birkhoff's representation theorem their number equals the number of antichains of the poset of
+    join-irreducible stable matchings; that poset satisfies the support, sharing and convex-execution
+    properties of the manuscript, and a finite-poset theorem of the manuscript (Theorem 4.8 with its
+    support-geometry hypotheses) bounds its antichains by 48. The lower bound is the instance DS_3 of
+    Benjamin, Converse and Krieger, checked by kernel decide.
   authors:
     - "Myunglae Jo"
   license: "Apache-2.0"
@@ -34,10 +34,9 @@ sources:
     relationship: "formalizes"
     note: >-
       The Lean statements were fixed from a later revision of this manuscript (2026-12-10, not yet public).
-      All versions: 10.5281/zenodo.22860584. The submission formalizes the finite-poset core of the upper
-      bound (Theorem 4.8 with the support and token hypotheses of Sections 2 and 3) and the lower-bound
-      instance of Supplementary S8. It does not formalize the stable-matching/downset correspondence, so it
-      does not formalize f(6) = 48 end to end.
+      All versions: 10.5281/zenodo.22860584. The bridge from stable matchings to the poset of the finite-poset
+      theorem is proved in Lean through the Birkhoff representation of the lattice of stable matchings, instead of
+      through the rotation poset used in the manuscript.
     license: "CC-BY-4.0"
     author_endorsement: "participated"
   - title: "How do I marry thee? Let me count the ways!"
@@ -46,7 +45,7 @@ sources:
     type: "article"
     location: "Discrete Applied Mathematics 59 (1995), 285-292"
     relationship: "formalizes"
-    note: "Source of the order-six instance DS_3 with 48 stable matchings, used for the lower bound (paper S8)."
+    note: "Source of the order-six instance DS_3 with 48 stable matchings, used for the lower bound (paper S8). The relationship is formalizes for this instance only."
     license: "unknown"
     author_endorsement: "not-contacted"
   - title: "The complexity of counting stable marriages"
@@ -55,7 +54,7 @@ sources:
     type: "article"
     location: "SIAM Journal on Computing 15 (1986), 655-667"
     relationship: "background"
-    note: "Stable matchings correspond to downsets of the rotation poset; this correspondence is outside the formalization."
+    note: "Rotation theory behind the manuscript's route; the Lean proof does not use rotations (it uses the lattice structure of the stable matchings and Birkhoff's theorem)."
     license: "unknown"
     author_endorsement: "not-contacted"
   - title: "The Stable Marriage Problem: Structure and Algorithms"
@@ -63,16 +62,7 @@ sources:
     type: "book"
     location: "MIT Press, 1989"
     relationship: "background"
-    note: "Rotation theory used by the paper; outside the formalization."
-    license: "unknown"
-    author_endorsement: "not-contacted"
-  - title: "A simply exponential upper bound on the maximum number of stable matchings"
-    authors: ["A. R. Karlin", "S. Oveis Gharan", "R. Weber"]
-    id: "doi:10.1145/3188745.3188848"
-    type: "article"
-    location: "STOC 2018, 920-925"
-    relationship: "background"
-    note: "Claim 4.6 (rotations sharing an agent are comparable) is the source of the hypothesis HSHARE."
+    note: "Background on the lattice of stable matchings and rotations; not formalized as such."
     license: "unknown"
     author_endorsement: "not-contacted"
 
@@ -81,32 +71,22 @@ related_formalizations:
     relationship: "builds-on"
     note: >-
       The registered record (same author) formalizes the finite-poset theorem of this paper (Theorem 4.8,
-      F6ConvexWindow.totalAntichains_le_48). This submission contains that theorem as its core lemma and adds
-      the support/token hypotheses of Sections 2 and 3, general-n results, the layered extremal poset, and
-      the lower bound. It is a wider result under a new identifier, not a new version of that record.
+      F6ConvexWindow.totalAntichains_le_48). This submission contains that theorem as a lemma and adds the
+      support/token theory, the lattice of stable matchings and its Birkhoff representation, the connection
+      to the stable-matching definition, and the lower bound. It is a wider result under a new identifier,
+      not a new version of that record.
 
 status:
   scope: >-
-    Challenge theorem 1, exists_profile_with_48_stable_matchings: unconditional; a profile with six men and
-    six women having at least 48 stable matchings (Profile, Profile.Stable, Profile.stableMatchings are defined in
-    the Challenge). Challenge theorem 2, execution_totalAntichains_le_48: a finite poset R of rotations with
-    male supports supp : R -> Finset M, card M <= 6, the hypothesis HSHARE (supports that meet belong to
-    comparable rotations) and HEXEC (ConvexExecution: every order-convex set of rotations is executed as a token
-    run with strictly worsening ranks) has at most 48 antichains, the empty antichain included. HSHARE and HEXEC are
-    hypotheses, not proved. Not formalized: the Irving-Leather correspondence between stable matchings and
-    antichains of the rotation poset, shared-agent comparability of actual rotations, Lemma 2.1 and the token
-    modelling of actual rotations, uniqueness of the extremal poset, and the equality conditions. The two
-    theorems are therefore not combined into f(6) = 48.
+    Challenge theorem max_stable_matchings_six: IsGreatest {k | exists P : Profile 6, P.stableMatchings.card = k} 48,
+    i.e. f(6) = 48, unconditional, for the definitions Profile, Profile.Stable and Profile.stableMatchings stated in
+    the Challenge. Not formalized: the uniqueness of the extremal poset and the equality conditions of the
+    manuscript, which are not needed for the statement.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
   main_results:
-    - declaration: "StableMarriageF6Order.exists_profile_with_48_stable_matchings"
-      file: "Solution.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-      comparator_config: "comparator.json"
-    - declaration: "StableMarriageF6Order.execution_totalAntichains_le_48"
+    - declaration: "StableMarriageF6Order.max_stable_matchings_six"
       file: "Solution.lean"
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -118,17 +98,19 @@ automation:
       models: ["claude-sonnet-5-5"]
       framework: "Claude Code (Anthropic)"
       tool_setup: >-
-        Lean translation, compilation, migration to Lean v4.36.0 with the module system, and packaging under
-        fixed statements supplied by the author: composition and execution-bridge files, general-n results,
-        the layered poset, the forbidden-pattern form, the kernel-decide lower-bound certificate, and the
-        Challenge/Solution files.
+        Lean translation and compilation under a fixed statement and a fixed proof plan supplied by the author:
+        migration to Lean v4.36.0 with the module system, the kernel-decide lower-bound certificate, and the
+        new modules Lean/F6Package/Matching (stable matchings as a lattice, join-irreducibles, supports,
+        token execution, assembly). The proof plan (lemma list with hand proofs) was written by Claude Opus 5.5
+        in a separate session at the author's direction; the Lean files were written by Claude Sonnet 5.5
+        (one helper file, the Birkhoff counting lemma, by a Sonnet subagent).
       cost:
-        wall_time: "about 25 minutes for the module/Lean 4.36.0 migration, lower-bound certificate and submission files (2026-12-10), after about 22 minutes for the earlier package files"
+        wall_time: "about 3.5 hours for the Matching modules and submission files (2026-12-11), after about 47 minutes for the migration, lower-bound certificate and first submission files (2026-12-10)"
         spend_usd: "subscription-based"
         hardware: "local machine (Apple M5 Max) and hosted AI service"
       prompting_notes: >-
-        Statements were fixed by the author before the work; the agent was forbidden to change or weaken
-        them, to add axioms, sorry or native_decide, or to substitute enumeration for proof.
+        The statement and the proof plan were fixed before the Lean work; the agent was forbidden to change or
+        weaken the statement, to add axioms, sorry or native_decide, or to substitute enumeration for proof.
     - method: "agent"
       models: []
       framework: "OpenAI generative-AI systems"
@@ -150,42 +132,34 @@ automation:
 
 fidelity:
   divergences: >-
-    Challenge theorem 2 is a statement about an abstract finite poset with the hypotheses HSHARE and HEXEC,
-    not about the rotation poset of an actual profile. ConvexExecution is the paper's Lemma 2.1 plus the
-    token model of Lemma 2.2; its faithfulness to actual rotations is a paper argument. Profile uses
-    permutation-valued ranks with 0 as first choice; the lower-bound matrix is the paper's S8 matrix R with
-    men's rank R_ij - 1 and women's rank 6 - R_ij. No other known divergences from the manuscript.
+    Profile uses permutation-valued ranks with 0 as first choice; Profile.Stable is the usual no-blocking-pair
+    condition for perfect matchings represented as permutations (man m is matched to woman mu m). The
+    lower-bound matrix is the manuscript's S8 matrix R with men's rank R_ij - 1 and women's rank 6 - R_ij. The
+    Lean upper-bound proof uses the Birkhoff representation of the lattice of stable matchings instead of the
+    rotation poset used in the manuscript; the finite-poset theorem it applies is the manuscript's.
+    No other known divergences from the manuscript.
 
 review:
-  status: "self-assessed; the author has not read the Challenge line by line. On 2026-12-10 an independent AI review (a Claude Sonnet model, given only the Challenge, the manuscript and Palomar's Challenge rules, not the proofs) compared every Challenge definition and theorem with the manuscript; its findings were addressed in the docstrings."
-  reviewers: ["none (no human reviewer)"]
+  status: "TODO_USER: the author has not yet read the Challenge line by line. The three definitions are textually identical to those of the author's earlier Challenge, which on 2026-12-10 was read against the manuscript by an independent AI review (a Claude Sonnet model; report in verification/CHALLENGE_REVIEW_v02_KO.md, no critical problem). The theorem statement of this Challenge was not part of that review."
+  reviewers: ["TODO_USER"]
   notes: >-
-    (1) Statement identity between the earlier Lean 4.27.0 build and the Lean 4.36.0 module build was checked
-    for 26 audited declarations (verification/STATEMENT_DIFF_v01_v02.txt). (2) The independent AI review report is
-    verification/CHALLENGE_REVIEW_KO.md; it found no critical problem and seven points, all concerning docstrings,
-    explanations and the link to the manuscript; the Lean statements and definition bodies were not changed
-    in response. (3) Non-vacuity: the join-irreducible poset of the DS_3 stable-matching lattice (15 elements,
-    all supports of size 2) satisfies H6, HSHARE and HEXEC and has exactly 48 antichains (empty one included).
-    This is a COMPUTATIONAL_CHECK by two independent scripts (the reviewer's script, which was not retained,
-    and auxiliary/check_ds3_hypotheses.py, which reports 814 convex sets all executable as token runs); it is
-    not a Lean proof.
+    Statement identity between the earlier Lean 4.27.0 build and the Lean 4.36.0 module build was checked for
+    26 audited declarations of the frozen modules (verification/STATEMENT_DIFF_v01_v02.txt). The Challenge of
+    this submission is short (three definitions and one theorem) so that it can be read directly.
 
 alignment:
   namespace: "StableMarriageF6Order"
   statements:
-    - source: "Supplementary S8 (instance DS_3 of Benjamin, Converse and Krieger), lower bound f(6) >= 48"
-      lean: "StableMarriageF6Order.exists_profile_with_48_stable_matchings"
+    - source: "Main theorem of the manuscript: f(6) = 48 (lower bound Supplementary S8; upper bound Theorem 4.8 with Sections 2 and 3)"
+      lean: "StableMarriageF6Order.max_stable_matchings_six"
       module: "Solution"
       status: "proved"
       note: >-
-        Kernel decide over 48 explicit matchings (no native_decide); preferences are the paper's matrix R
-        converted to 0-based ranks.
-    - source: "Theorem 3.2, Corollary 2.5, Theorem 4.8 with Lemma 2.1 and Lemma 2.2 as hypotheses"
-      lean: "StableMarriageF6Order.execution_totalAntichains_le_48"
-      module: "Solution"
-      status: "proved under the stated hypotheses HSHARE and HEXEC"
-      note: >-
-        The Solution restates the Challenge definitions verbatim and applies F6Package.execution_totalAntichains_le_48.
+        The Solution restates the Challenge definitions verbatim, transports them to the package copy
+        F6Package.Matching.Profile, and applies F6Package.Matching.max_stable_matchings_six_pkg. The lower bound
+        is a kernel decide over 48 explicit matchings (no native_decide); the upper bound goes through the lattice
+        of stable matchings (Lean/F6Package/Matching) and the finite-poset theorem
+        F6Package.execution_totalAntichains_le_48.
 
 acknowledgements: >-
   Lean, Mathlib, the bundled Dilworth formalization credited in the earlier public release

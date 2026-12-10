@@ -14,9 +14,9 @@ imps=$(grep -E '^(public )?import ' Challenge.lean | sed 's/public //' | sort -u
 [ "$imps" = "import Mathlib " ] && r PASS "3 Challenge imports: $imps" || r FAIL "3 Challenge imports: $imps"
 n=$(grep -rEn 'native_decide|decide \+native|\badmit\b|unsafe|implemented_by|\baxiom\b' --include='*.lean' Lean Solution.lean Challenge.lean | grep -v '^[^:]*:[0-9]*:\s*--' | grep -v '/-' | wc -l | tr -d ' ')
 sc=$(grep -c 'sorry' Challenge.lean); so=$(grep -rn 'sorry' --include='*.lean' Lean Solution.lean | wc -l | tr -d ' ')
-{ [ "$n" = 0 ] && [ "$so" = 0 ] && [ "$sc" = 2 ]; } && r PASS "4 forbidden tokens: 0; sorry only in Challenge (count $sc, the two theorems)" || r FAIL "4 forbidden=$n sorry_outside=$so sorry_in_challenge=$sc"
-cd "$B" && ax=$(lake env lean <(printf 'import Solution\n#print axioms StableMarriageF6Order.exists_profile_with_48_stable_matchings\n#print axioms StableMarriageF6Order.execution_totalAntichains_le_48\n') 2>&1); cd "$P"
-echo "$ax" | tr -d '\n' | tr -s ' ' | grep -q 'propext, *Classical.choice, *Quot.sound\].*propext, *Classical.choice, *Quot.sound\]' && ! echo "$ax" | grep -qE 'sorryAx|ofReduceBool' && r PASS "5 Solution axioms = {propext, Classical.choice, Quot.sound}" || r FAIL "5 axioms: $ax"
+{ [ "$n" = 0 ] && [ "$so" = 0 ] && [ "$sc" = 1 ]; } && r PASS "4 forbidden tokens: 0; sorry only in Challenge (count $sc, the one theorem)" || r FAIL "4 forbidden=$n sorry_outside=$so sorry_in_challenge=$sc"
+cd "$B" && ax=$(lake env lean <(printf 'import Solution\n#print axioms StableMarriageF6Order.max_stable_matchings_six\n') 2>&1); cd "$P"
+echo "$ax" | tr -d '\n' | tr -s ' ' | grep -q 'propext, *Classical.choice, *Quot.sound\]' && ! echo "$ax" | grep -qE 'sorryAx|ofReduceBool' && r PASS "5 Solution axioms = {propext, Classical.choice, Quot.sound}" || r FAIL "5 axioms: $ax"
 mt=$(cd $B/.lake/packages/mathlib && cat lean-toolchain); pt=$(cat lean-toolchain)
 [ "$mt" = "$pt" ] && r PASS "6 lean-toolchain '$pt' == Mathlib's ($(cd $B/.lake/packages/mathlib && git rev-parse --short HEAD))" || r FAIL "6 toolchain $pt vs mathlib $mt"
 python3 - <<'PY' && r PASS "7 comparator.json keys/definition_names" || r FAIL "7 comparator.json"

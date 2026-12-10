@@ -1,13 +1,61 @@
 {
   "schema_version": 1,
   "project_root": ".",
-  "headline_module": "F6Package.Execution",
-  "headline_declaration": "F6Package.execution_totalAntichains_le_48",
+  "headline_module": "F6Package.Matching.Main",
+  "headline_declaration": "F6Package.Matching.max_stable_matchings_six_pkg",
   "targets": [
+    {
+      "module": "Solution",
+      "declaration": "StableMarriageF6Order.max_stable_matchings_six",
+      "role": "challenge",
+      "note": "Challenge theorem f(6)=48 as proved in Solution.lean"
+    },
+    {
+      "module": "F6Package.Matching.Main",
+      "declaration": "F6Package.Matching.max_stable_matchings_six_pkg",
+      "role": "headline",
+      "note": "f(6)=48 for the package copy of Profile (Challenge theorem is its transport)"
+    },
+    {
+      "module": "F6Package.Matching.Main",
+      "declaration": "F6Package.Matching.card_le_48",
+      "role": "bridge",
+      "note": "stable-matching count <= 48 via Birkhoff representation"
+    },
+    {
+      "module": "F6Package.Matching.Execution",
+      "declaration": "F6Package.Matching.convexExecution",
+      "role": "bridge",
+      "note": "ConvexExecution for the join-irreducible stable matchings"
+    },
+    {
+      "module": "F6Package.Matching.Irreducible",
+      "declaration": "F6Package.Matching.comparable_of_common",
+      "role": "bridge",
+      "note": "HSHARE for the join-irreducible stable matchings"
+    },
+    {
+      "module": "F6Package.Matching.Birkhoff",
+      "declaration": "F6Package.Matching.card_eq_totalAntichains_supIrred",
+      "role": "bridge",
+      "note": "|finite distributive lattice| = antichains of its join-irreducibles"
+    },
+    {
+      "module": "F6Package.Matching.Decomposition",
+      "declaration": "F6Package.Matching.exists_sup_stable",
+      "role": "bridge",
+      "note": "meet/join of stable matchings are stable"
+    },
+    {
+      "module": "F6Package.Matching.Decomposition",
+      "declaration": "F6Package.Matching.lamFun_injective",
+      "role": "bridge",
+      "note": "men-better combination is a matching"
+    },
     {
       "module": "F6Package.Execution",
       "declaration": "F6Package.execution_totalAntichains_le_48",
-      "role": "headline",
+      "role": "bridge",
       "note": "f(6)<=48 poset+token part under HSHARE and ConvexExecution (HEXEC); stable matchings = totalAntichains (Irving-Leather) is outside Lean"
     },
     {
@@ -155,18 +203,6 @@
       "declaration": "F6Package.commonInc_card_budget",
       "role": "corollary",
       "note": "Prop 3.1, |Z| <= C(N-3,2) (uses HEXEC)"
-    },
-    {
-      "module": "Solution",
-      "declaration": "StableMarriageF6Order.exists_profile_with_48_stable_matchings",
-      "role": "headline",
-      "note": "Palomar Challenge theorem 1: unconditional lower bound f(6)>=48 (DS_3), kernel decide"
-    },
-    {
-      "module": "Solution",
-      "declaration": "StableMarriageF6Order.execution_totalAntichains_le_48",
-      "role": "headline",
-      "note": "Palomar Challenge theorem 2: restated self-contained form of F6Package.execution_totalAntichains_le_48"
     },
     {
       "module": "F6Package.LowerBoundDS3",

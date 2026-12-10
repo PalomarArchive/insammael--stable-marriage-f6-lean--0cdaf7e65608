@@ -10,6 +10,7 @@ public import F6Package.General
 public import F6Package.Layered
 public import F6Package.Forbidden
 public import F6Package.LowerBoundDS3
+public import F6Package.Matching.Main
 
 @[expose] public section
 
@@ -79,3 +80,16 @@ Expected: every `#print axioms` shows only `propext`, `Classical.choice`, `Quot.
 #print axioms F6Package.LowerBound.ds3_raw
 #print axioms F6Package.LowerBound.stab_stable
 #print axioms F6Package.LowerBound.stab_inj
+
+-- v03 additions: stage 2 (Birkhoff route)
+#print axioms F6Package.Matching.lamFun_injective
+#print axioms F6Package.Matching.lamFun_stable
+#print axioms F6Package.Matching.exists_sup_stable
+#print axioms F6Package.Matching.exists_inf_stable
+#print axioms F6Package.Matching.card_eq_totalAntichains_supIrred
+#print axioms F6Package.Matching.le_of_rk_lt
+#print axioms F6Package.Matching.comparable_of_common
+#print axioms F6Package.Matching.two_le_card_supp
+#print axioms F6Package.Matching.convexExecution
+#print axioms F6Package.Matching.card_le_48
+#print axioms F6Package.Matching.max_stable_matchings_six_pkg

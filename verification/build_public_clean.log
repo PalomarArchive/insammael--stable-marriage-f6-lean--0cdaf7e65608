@@ -1,16 +1,12 @@
-Current branch: HEAD
-Using cache from origin: (some leanprover-community/mathlib4)
-No files to download
-Already decompressed 9117 file(s)
-ℹ [18250/18283] Built StableMarriageF6.DilworthTheorem (4.0s)
+ℹ [18250/18297] Built StableMarriageF6.DilworthTheorem (6.1s)
 info: Lean/StableMarriageF6/DilworthTheorem.lean:389:0: 'DilworthTheorem.dilworth_theorem' depends on axioms: [propext, choice, Quot.sound]
 info: Lean/StableMarriageF6/DilworthTheorem.lean:390:0: 'DilworthTheorem.dilworth_duality' depends on axioms: [propext, choice, Quot.sound]
 info: Lean/StableMarriageF6/DilworthTheorem.lean:491:0: 'DilworthTheorem.mirsky_theorem' depends on axioms: [propext, choice, Quot.sound]
 info: Lean/StableMarriageF6/DilworthTheorem.lean:492:0: 'DilworthTheorem.mirsky_duality' depends on axioms: [propext, choice, Quot.sound]
-⚠ [18252/18283] Built Challenge (6.7s)
-warning: Challenge.lean:62:8: declaration uses `sorry`
-warning: Challenge.lean:132:8: declaration uses `sorry`
-ℹ [18255/18283] Built StableMarriageF6.F6SmallBlockTokenCapacity (6.9s)
+✔ [18252/18297] Built F6Package.Matching.Statement (8.1s)
+⚠ [18254/18297] Built Challenge (8.2s)
+warning: Challenge.lean:39:8: declaration uses `sorry`
+ℹ [18257/18297] Built StableMarriageF6.F6SmallBlockTokenCapacity (8.6s)
 info: Lean/StableMarriageF6/F6SmallBlockTokenCapacity.lean:371:0: 'F6SmallBlockTokenCapacity.TokenRun.mem_participationSteps' depends on axioms: [propext, choice, Quot.sound]
 info: Lean/StableMarriageF6/F6SmallBlockTokenCapacity.lean:372:0: 'F6SmallBlockTokenCapacity.TokenRun.rank_monotone' depends on axioms: [propext, choice, Quot.sound]
 info: Lean/StableMarriageF6/F6SmallBlockTokenCapacity.lean:373:0: 'F6SmallBlockTokenCapacity.TokenRun.rank_after_lt' depends on axioms: [propext, choice, Quot.sound]
@@ -33,7 +29,7 @@ info: Lean/StableMarriageF6/F6SmallBlockTokenCapacity.lean:389:0: 'F6SmallBlockT
 info: Lean/StableMarriageF6/F6SmallBlockTokenCapacity.lean:390:0: 'F6SmallBlockTokenCapacity.TokenRun.THREE_SITE_CAPACITY' depends on axioms: [propext, choice, Quot.sound]
 info: Lean/StableMarriageF6/F6SmallBlockTokenCapacity.lean:391:0: 'F6SmallBlockTokenCapacity.TokenRun.SMALL_BLOCK_TOKEN_CAPACITIES' depends on axioms: [propext, choice, Quot.sound]
 info: Lean/StableMarriageF6/F6SmallBlockTokenCapacity.lean:392:0: 'F6SmallBlockTokenCapacity.TokenRun.SIX_SITE_INCIDENCE_OPTIONAL' depends on axioms: [propext, choice, Quot.sound]
-ℹ [18257/18283] Built StableMarriageF6.F6ConvexWindow (6.0s)
+ℹ [18259/18297] Built StableMarriageF6.F6ConvexWindow (8.8s)
 info: Lean/StableMarriageF6/F6ConvexWindow.lean:697:0: @F6ConvexWindow.target1_triples : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : PartialOrder V],
   F6ConvexWindow.WidthLE 3 → F6ConvexWindow.CI2 → 0 < F6ConvexWindow.Ak 3 → 2 * F6ConvexWindow.Ak 3 + 1 ≤ Fintype.card V
 info: Lean/StableMarriageF6/F6ConvexWindow.lean:698:0: @F6ConvexWindow.target2_pairs_three_chains : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : PartialOrder V],
@@ -61,8 +57,9 @@ info: Lean/StableMarriageF6/F6ConvexWindow.lean:708:0: 'F6ConvexWindow.chain_adj
 info: Lean/StableMarriageF6/F6ConvexWindow.lean:709:0: 'F6ConvexWindow.degree_sum_eq_twice_A2' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Lean/StableMarriageF6/F6ConvexWindow.lean:710:0: 'F6ConvexWindow.antichain_count_width3' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Lean/StableMarriageF6/F6ConvexWindow.lean:711:0: 'F6ConvexWindow.antichain_count_width2' depends on axioms: [propext, Classical.choice, Quot.sound]
-✔ [18259/18283] Built F6Package.LowerBoundDS3 (9.4s)
-ℹ [18261/18283] Built StableMarriageF6.F6ConvexWindowFull (2.6s)
+✔ [18261/18297] Built F6Package.Matching.Decomposition (4.2s)
+✔ [18263/18297] Built F6Package.LowerBoundDS3 (12s)
+ℹ [18265/18297] Built StableMarriageF6.F6ConvexWindowFull (4.6s)
 info: Lean/StableMarriageF6/F6ConvexWindowFull.lean:107:0: @DilworthTheorem.dilworth_theorem : ∀ {α : Type u_1} [inst : PartialOrder α] (S : Finset α) (k : ℕ),
   (∀ A ⊆ S, DilworthTheorem.IsAntichain ↑A → A.card ≤ k) → ∃ C, DilworthTheorem.IsChainCover S C
 info: Lean/StableMarriageF6/F6ConvexWindowFull.lean:108:0: @F6ConvexWindowFull.T1 : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : PartialOrder V],
@@ -79,7 +76,8 @@ info: Lean/StableMarriageF6/F6ConvexWindowFull.lean:113:0: 'F6ConvexWindowFull.T
 info: Lean/StableMarriageF6/F6ConvexWindowFull.lean:114:0: 'F6ConvexWindowFull.T2' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Lean/StableMarriageF6/F6ConvexWindowFull.lean:115:0: 'F6ConvexWindowFull.T3' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Lean/StableMarriageF6/F6ConvexWindowFull.lean:116:0: 'F6ConvexWindowFull.T4' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [18263/18283] Built StableMarriageF6.F6RotationSupportCI2 (2.7s)
+✔ [18267/18297] Built F6Package.Matching.Birkhoff (4.8s)
+⚠ [18269/18297] Built StableMarriageF6.F6RotationSupportCI2 (4.9s)
 warning: Lean/StableMarriageF6/F6RotationSupportCI2.lean:40:8: automatically included section variable(s) unused in theorem `F6RotationSupport.mem_supportUnion`:
   [Fintype R]
   [PartialOrder R]
@@ -148,7 +146,7 @@ info: Lean/StableMarriageF6/F6RotationSupportCI2.lean:288:0: 'F6RotationSupport.
 info: Lean/StableMarriageF6/F6RotationSupportCI2.lean:289:0: 'F6RotationSupport.commonInc_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Lean/StableMarriageF6/F6RotationSupportCI2.lean:290:0: 'F6RotationSupport.ci2_of_rotation_support' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Lean/StableMarriageF6/F6RotationSupportCI2.lean:291:0: 'F6RotationSupport.widthLE3_and_ci2_of_rotation_support' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [18265/18283] Built F6Package.Forbidden (2.7s)
+⚠ [18271/18297] Built F6Package.Forbidden (4.9s)
 warning: Lean/F6Package/Forbidden.lean:52:6: `push_neg` has been deprecated. Prefer using `push Not` instead.
 If you'd rather continue using `push_neg` in your project, you can implement it as follows:
 ```
@@ -163,7 +161,7 @@ open Lean.Parser.Tactic in
 macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
   `(tactic| push $cfg:optConfig Not $[$loc]?)
 ```
-⚠ [18267/18283] Built F6Package.Layered (2.9s)
+⚠ [18273/18297] Built F6Package.Layered (5.1s)
 warning: Lean/F6Package/Layered.lean:118:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
 If you'd rather continue using `push_neg` in your project, you can implement it as follows:
 ```
@@ -178,7 +176,8 @@ open Lean.Parser.Tactic in
 macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
   `(tactic| push $cfg:optConfig Not $[$loc]?)
 ```
-⚠ [18269/18283] Built StableMarriageF6.F6ConvexWindowN15 (2.3s)
+✔ [18275/18297] Built F6Package.Matching.Lattice (3.7s)
+⚠ [18277/18297] Built StableMarriageF6.F6ConvexWindowN15 (3.7s)
 warning: Lean/StableMarriageF6/F6ConvexWindowN15.lean:236:29: `dif_pos` has been deprecated: Use `dite_eq_left` instead
 
 Hint: Replace the deprecated name:
@@ -252,10 +251,18 @@ info: Lean/StableMarriageF6/F6ConvexWindowN15.lean:689:0: 'F6ConvexWindow.n15_la
 info: Lean/StableMarriageF6/F6ConvexWindowN15.lean:690:0: 'F6ConvexWindow.totalAntichains_le_46_of_six_triples' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Lean/StableMarriageF6/F6ConvexWindowN15.lean:691:0: 'F6ConvexWindow.width2_of_A3_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Lean/StableMarriageF6/F6ConvexWindowN15.lean:692:0: 'F6ConvexWindow.totalAntichains_le_48' depends on axioms: [propext, Classical.choice, Quot.sound]
-✔ [18272/18283] Built F6Package.Compose (1.9s)
-✔ [18274/18283] Built F6Package.Execution (1.0s)
-✔ [18276/18283] Built F6Package.General (1.0s)
-✔ [18278/18283] Built F6Package (1.9s)
-✔ [18281/18283] Built Solution (1.9s)
-Build completed successfully (18283 jobs).
-BUILD_RC=0
+✔ [18280/18297] Built F6Package.Matching.Irreducible (3.2s)
+✔ [18282/18297] Built F6Package.Compose (3.0s)
+✔ [18284/18297] Built F6Package.Execution (3.1s)
+✔ [18286/18297] Built F6Package.General (3.4s)
+⚠ [18288/18297] Built F6Package.Matching.Execution (4.7s)
+warning: Lean/F6Package/Matching/Execution.lean:119:26: Variable name `hQ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hQ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [18290/18297] Built F6Package.Matching.Main (3.0s)
+✔ [18292/18297] Built F6Package (2.9s)
+✔ [18295/18297] Built Solution (2.0s)
+Build completed successfully (18297 jobs).
