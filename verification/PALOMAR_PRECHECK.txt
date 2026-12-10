@@ -1,0 +1,9 @@
+PASS   1 every .lean starts with module and has <=10000 lines (      16 files)
+PASS   2 Challenge      143 lines,     7414 bytes (limit 1000/100KiB)
+PASS   3 Challenge imports: import Mathlib 
+PASS   4 forbidden tokens: 0; sorry only in Challenge (count 2, the two theorems)
+PASS   5 Solution axioms = {propext, Classical.choice, Quot.sound}
+PASS   6 lean-toolchain 'leanprover/lean4:v4.36.0' == Mathlib's (fc4f59e5)
+PASS   7 comparator.json keys/definition_names
+PASS   8 lake-manifest.json and Apache-2.0 LICENSE present
+NOT_RUN 9 lake comparator: error: `lake comparator` sandboxes the code it checks with `bwrap`, which needs Linux namespaces. 

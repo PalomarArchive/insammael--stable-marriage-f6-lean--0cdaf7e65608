@@ -1,0 +1,2 @@
+# normalised (path:line prefixes removed) diff of ReviewerCheck output, v01 (Lean 4.27.0) vs v02 (Lean 4.36.0, module)
+# empty below this line = identical for all 26 audited declarations

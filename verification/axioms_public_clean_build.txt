@@ -1,0 +1,131 @@
+@F6Package.execution_totalAntichains_le_48 : ∀ {R : Type u_1} {M : Type u_2} [inst : Fintype R]
+  [inst_1 : PartialOrder R] [inst_2 : Fintype M] (supp : R → Finset M),
+  Fintype.card M ≤ 6 →
+    (∀ (rho sigma : R), (supp rho ∩ supp sigma).Nonempty → rho ≤ sigma ∨ sigma ≤ rho) →
+      F6Package.ConvexExecution supp → F6ConvexWindow.totalAntichains ≤ 48
+'F6Package.execution_totalAntichains_le_48' depends on axioms: [propext, Classical.choice, Quot.sound]
+@F6Package.support_totalAntichains_le_48 : ∀ {R : Type u_1} {M : Type u_2} [inst : Fintype R] [inst_1 : PartialOrder R]
+  [inst_2 : Fintype M] (supp : R → Finset M),
+  Fintype.card M ≤ 6 →
+    (∀ (rho : R), 2 ≤ (supp rho).card) →
+      (∀ (rho sigma : R), (supp rho ∩ supp sigma).Nonempty → rho ≤ sigma ∨ sigma ≤ rho) →
+        (∀ (Q : Finset R),
+            F6RotationSupport.OrderConvex Q → (F6RotationSupport.supportUnion supp Q).card ≤ 2 → Q.card ≤ 1) →
+          (∀ (Q : Finset R),
+              F6RotationSupport.OrderConvex Q → (F6RotationSupport.supportUnion supp Q).card ≤ 3 → Q.card ≤ 2) →
+            Fintype.card R ≤ 15 → F6ConvexWindow.totalAntichains ≤ 48
+'F6Package.support_totalAntichains_le_48' depends on axioms: [propext, Classical.choice, Quot.sound]
+@F6ConvexWindow.totalAntichains_le_48 : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : PartialOrder V],
+  F6ConvexWindow.WidthLE 3 → F6ConvexWindow.CI2 → Fintype.card V ≤ 15 → F6ConvexWindow.totalAntichains ≤ 48
+'F6ConvexWindow.totalAntichains_le_48' depends on axioms: [propext, Classical.choice, Quot.sound]
+@F6Package.linear_growth : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : PartialOrder V],
+  F6ConvexWindow.WidthLE 3 →
+    F6ConvexWindow.CI2 →
+      0 < F6ConvexWindow.Ak 3 → F6ConvexWindow.totalAntichains + 2 ≤ 3 * Fintype.card V + (Fintype.card V - 1) / 2
+'F6Package.linear_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+@F6Package.width_two_bound : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : PartialOrder V],
+  F6ConvexWindow.WidthLE 2 →
+    F6ConvexWindow.CI2 →
+      2 ≤ Fintype.card V → F6ConvexWindow.totalAntichains + 1 ≤ 2 * Fintype.card V + Fintype.card V / 2
+'F6Package.width_two_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@F6ConvexWindowFull.T1 : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : PartialOrder V],
+  F6ConvexWindow.WidthLE 3 → F6ConvexWindow.CI2 → 0 < F6ConvexWindow.Ak 3 → 2 * F6ConvexWindow.Ak 3 + 1 ≤ Fintype.card V
+'F6ConvexWindowFull.T1' depends on axioms: [propext, Classical.choice, Quot.sound]
+@F6ConvexWindowFull.T2 : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : PartialOrder V],
+  F6ConvexWindow.WidthLE 3 → F6ConvexWindow.CI2 → 0 < F6ConvexWindow.Ak 3 → F6ConvexWindow.Ak 2 + 3 ≤ 2 * Fintype.card V
+'F6ConvexWindowFull.T2' depends on axioms: [propext, Classical.choice, Quot.sound]
+@F6ConvexWindowFull.T3 : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : PartialOrder V],
+  F6ConvexWindow.WidthLE 3 →
+    F6ConvexWindow.CI2 → 0 < F6ConvexWindow.Ak 3 → Fintype.card V ≤ 14 → F6ConvexWindow.totalAntichains ≤ 46
+'F6ConvexWindowFull.T3' depends on axioms: [propext, Classical.choice, Quot.sound]
+@F6ConvexWindowFull.T4 : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : PartialOrder V],
+  F6ConvexWindow.WidthLE 2 → F6ConvexWindow.CI2 → Fintype.card V ≤ 15 → F6ConvexWindow.totalAntichains ≤ 36
+'F6ConvexWindowFull.T4' depends on axioms: [propext, Classical.choice, Quot.sound]
+@F6ConvexWindow.totalAntichains_le_46_of_six_triples : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : PartialOrder V],
+  F6ConvexWindow.WidthLE 3 →
+    F6ConvexWindow.CI2 → Fintype.card V = 15 → 6 ≤ F6ConvexWindow.Ak 3 → F6ConvexWindow.totalAntichains ≤ 46
+'F6ConvexWindow.totalAntichains_le_46_of_six_triples' depends on axioms: [propext, Classical.choice, Quot.sound]
+@F6RotationSupport.widthLE3_and_ci2_of_rotation_support : ∀ {R : Type u_1} {M : Type u_2} [inst : Fintype R]
+  [inst_1 : PartialOrder R] [inst_2 : Fintype M] (supp : R → Finset M),
+  Fintype.card M ≤ 6 →
+    (∀ (rho : R), 2 ≤ (supp rho).card) →
+      (∀ (rho sigma : R), (supp rho ∩ supp sigma).Nonempty → rho ≤ sigma ∨ sigma ≤ rho) →
+        (∀ (Q : Finset R),
+            F6RotationSupport.OrderConvex Q → (F6RotationSupport.supportUnion supp Q).card ≤ 2 → Q.card ≤ 1) →
+          (∀ (Q : Finset R),
+              F6RotationSupport.OrderConvex Q → (F6RotationSupport.supportUnion supp Q).card ≤ 3 → Q.card ≤ 2) →
+            F6ConvexWindow.WidthLE 3 ∧ F6ConvexWindow.CI2
+'F6RotationSupport.widthLE3_and_ci2_of_rotation_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+@F6SmallBlockTokenCapacity.TokenRun.SMALL_BLOCK_TOKEN_CAPACITIES : ∀ {B : Type u_1} {W : Type u_2} [inst : Fintype B]
+  [inst_1 : Fintype W] {q : ℕ} (R : F6SmallBlockTokenCapacity.TokenRun B W q),
+  (Fintype.card B ≤ 2 → q ≤ 1) ∧ (Fintype.card B ≤ 3 → q ≤ 2)
+'F6SmallBlockTokenCapacity.TokenRun.SMALL_BLOCK_TOKEN_CAPACITIES' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@F6SmallBlockTokenCapacity.TokenRun.SIX_SITE_INCIDENCE_OPTIONAL : ∀ {B : Type u_1} {W : Type u_2} [inst : Fintype B]
+  [inst_1 : Fintype W] {q : ℕ} (R : F6SmallBlockTokenCapacity.TokenRun B W q),
+  Fintype.card B ≤ 6 → 2 * q ≤ 6 * 5 ∧ q ≤ 15
+'F6SmallBlockTokenCapacity.TokenRun.SIX_SITE_INCIDENCE_OPTIONAL' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@F6Package.hmin_of_execution : ∀ {R : Type u_1} {M : Type u_2} [inst : Fintype R] [inst_1 : PartialOrder R]
+  [inst_2 : Fintype M] {supp : R → Finset M}, F6Package.ConvexExecution supp → ∀ (rho : R), 2 ≤ (supp rho).card
+'F6Package.hmin_of_execution' depends on axioms: [propext, Classical.choice, Quot.sound]
+@F6Package.hcap2_of_execution : ∀ {R : Type u_1} {M : Type u_2} [inst : Fintype R] [inst_1 : PartialOrder R]
+  [inst_2 : Fintype M] {supp : R → Finset M},
+  F6Package.ConvexExecution supp →
+    ∀ (Q : Finset R), F6RotationSupport.OrderConvex Q → (F6RotationSupport.supportUnion supp Q).card ≤ 2 → Q.card ≤ 1
+'F6Package.hcap2_of_execution' depends on axioms: [propext, Classical.choice, Quot.sound]
+@F6Package.hcap3_of_execution : ∀ {R : Type u_1} {M : Type u_2} [inst : Fintype R] [inst_1 : PartialOrder R]
+  [inst_2 : Fintype M] {supp : R → Finset M},
+  F6Package.ConvexExecution supp →
+    ∀ (Q : Finset R), F6RotationSupport.OrderConvex Q → (F6RotationSupport.supportUnion supp Q).card ≤ 3 → Q.card ≤ 2
+'F6Package.hcap3_of_execution' depends on axioms: [propext, Classical.choice, Quot.sound]
+@F6Package.card_le_15_of_execution : ∀ {R : Type u_1} {M : Type u_2} [inst : Fintype R] [inst_1 : PartialOrder R]
+  [inst_2 : Fintype M] {supp : R → Finset M}, Fintype.card M ≤ 6 → F6Package.ConvexExecution supp → Fintype.card R ≤ 15
+'F6Package.card_le_15_of_execution' depends on axioms: [propext, Classical.choice, Quot.sound]
+F6Package.layered_widthLE3 : ∀ (L : ℕ), F6ConvexWindow.WidthLE 3
+'F6Package.layered_widthLE3' depends on axioms: [propext, Classical.choice, Quot.sound]
+@F6Package.layered_A3_pos : ∀ {L : ℕ}, 1 ≤ L → 0 < F6ConvexWindow.Ak 3
+'F6Package.layered_A3_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+F6Package.layered_CI2 : ∀ (L : ℕ), F6ConvexWindow.CI2
+'F6Package.layered_CI2' depends on axioms: [propext, Classical.choice, Quot.sound]
+@F6Package.layered_totalAntichains : ∀ {L : ℕ}, 1 ≤ L → F6ConvexWindow.totalAntichains + 2 = 10 * L
+'F6Package.layered_totalAntichains' depends on axioms: [propext, Classical.choice, Quot.sound]
+F6Package.layered_five_totalAntichains : F6ConvexWindow.totalAntichains = 48
+'F6Package.layered_five_totalAntichains' depends on axioms: [propext, Classical.choice, Quot.sound]
+@F6Package.ci2_iff_forbidden : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : PartialOrder V],
+  F6ConvexWindow.CI2 ↔ ¬F6Package.HasInduced211 ∧ ¬F6Package.HasInduced23
+'F6Package.ci2_iff_forbidden' depends on axioms: [propext, Classical.choice, Quot.sound]
+@F6Package.commonInc_support_budget : ∀ {R : Type u_1} {M : Type u_2} [inst : Fintype R] [inst_1 : PartialOrder R]
+  [inst_2 : Fintype M] (supp : R → Finset M),
+  (∀ (rho sigma : R), (supp rho ∩ supp sigma).Nonempty → rho ≤ sigma ∨ sigma ≤ rho) →
+    (∀ (Q : Finset R),
+        F6RotationSupport.OrderConvex Q → (F6RotationSupport.supportUnion supp Q).card ≤ 2 → Q.card ≤ 1) →
+      ∀ {alpha beta : R},
+        alpha < beta →
+          (F6RotationSupport.supportUnion supp (F6RotationSupport.commonInc alpha beta)).card + 3 ≤ Fintype.card M
+'F6Package.commonInc_support_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+@F6Package.commonInc_antichain_budget : ∀ {R : Type u_1} {M : Type u_2} [inst : Fintype R] [inst_1 : PartialOrder R]
+  [inst_2 : Fintype M] (supp : R → Finset M),
+  (∀ (rho : R), 2 ≤ (supp rho).card) →
+    (∀ (rho sigma : R), (supp rho ∩ supp sigma).Nonempty → rho ≤ sigma ∨ sigma ≤ rho) →
+      (∀ (Q : Finset R),
+          F6RotationSupport.OrderConvex Q → (F6RotationSupport.supportUnion supp Q).card ≤ 2 → Q.card ≤ 1) →
+        ∀ {alpha beta : R},
+          alpha < beta →
+            ∀ {s : Finset R},
+              s ⊆ F6RotationSupport.commonInc alpha beta → F6ConvexWindow.Antichain s → 2 * s.card + 3 ≤ Fintype.card M
+'F6Package.commonInc_antichain_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+@F6Package.commonInc_card_budget : ∀ {R : Type u_1} {M : Type u_2} [inst : Fintype R] [inst_1 : PartialOrder R]
+  [inst_2 : Fintype M] (supp : R → Finset M),
+  (∀ (rho sigma : R), (supp rho ∩ supp sigma).Nonempty → rho ≤ sigma ∨ sigma ≤ rho) →
+    F6Package.ConvexExecution supp →
+      ∀ {alpha beta : R}, alpha < beta → (F6RotationSupport.commonInc alpha beta).card ≤ (Fintype.card M - 3).choose 2
+'F6Package.commonInc_card_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+F6Package.LowerBound.ds3_raw : ∃ mr wr f,
+  Function.Injective f ∧
+    ∀ (i : Fin 48) (m w : Fin 6), ¬((mr m) w < (mr m) ((f i) m) ∧ (wr w) m < (wr w) ((Equiv.symm (f i)) w))
+'F6Package.LowerBound.ds3_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F6Package.LowerBound.stab_stable' depends on axioms: [propext]
+'F6Package.LowerBound.stab_inj' depends on axioms: [propext, Classical.choice, Quot.sound]

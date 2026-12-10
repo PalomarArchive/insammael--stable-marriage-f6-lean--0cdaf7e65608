@@ -1,0 +1,181 @@
+{
+  "schema_version": 1,
+  "project_root": ".",
+  "headline_module": "F6Package.Execution",
+  "headline_declaration": "F6Package.execution_totalAntichains_le_48",
+  "targets": [
+    {
+      "module": "F6Package.Execution",
+      "declaration": "F6Package.execution_totalAntichains_le_48",
+      "role": "headline",
+      "note": "f(6)<=48 poset+token part under HSHARE and ConvexExecution (HEXEC); stable matchings = totalAntichains (Irving-Leather) is outside Lean"
+    },
+    {
+      "module": "F6Package.Compose",
+      "declaration": "F6Package.support_totalAntichains_le_48",
+      "role": "bridge",
+      "note": "same conclusion with the explicit HMIN/HCAP2/HCAP3/H15 hypotheses of the older bridge"
+    },
+    {
+      "module": "StableMarriageF6.F6ConvexWindowN15",
+      "declaration": "F6ConvexWindow.totalAntichains_le_48",
+      "role": "core",
+      "note": "Thm 4.8 (registered in Palomar as PALOMAR-2026-09-20-000010 v1)"
+    },
+    {
+      "module": "F6Package.General",
+      "declaration": "F6Package.linear_growth",
+      "role": "core",
+      "note": "Cor 4.3, general form"
+    },
+    {
+      "module": "F6Package.General",
+      "declaration": "F6Package.width_two_bound",
+      "role": "core",
+      "note": "Lemma 4.6, general form"
+    },
+    {
+      "module": "StableMarriageF6.F6ConvexWindowFull",
+      "declaration": "F6ConvexWindowFull.T1",
+      "role": "core",
+      "note": "Lemma 4.1"
+    },
+    {
+      "module": "StableMarriageF6.F6ConvexWindowFull",
+      "declaration": "F6ConvexWindowFull.T2",
+      "role": "core",
+      "note": "Lemma 4.2"
+    },
+    {
+      "module": "StableMarriageF6.F6ConvexWindowFull",
+      "declaration": "F6ConvexWindowFull.T3",
+      "role": "core",
+      "note": "Cor 4.3 for n<=14"
+    },
+    {
+      "module": "StableMarriageF6.F6ConvexWindowFull",
+      "declaration": "F6ConvexWindowFull.T4",
+      "role": "core",
+      "note": "Lemma 4.6 for n<=15"
+    },
+    {
+      "module": "StableMarriageF6.F6ConvexWindowN15",
+      "declaration": "F6ConvexWindow.totalAntichains_le_46_of_six_triples",
+      "role": "core",
+      "note": "Lemma 4.5 (m = r of the paper)"
+    },
+    {
+      "module": "StableMarriageF6.F6RotationSupportCI2",
+      "declaration": "F6RotationSupport.widthLE3_and_ci2_of_rotation_support",
+      "role": "bridge",
+      "note": "Cor 2.5 + Thm 3.2 under explicit capacity hypotheses"
+    },
+    {
+      "module": "StableMarriageF6.F6SmallBlockTokenCapacity",
+      "declaration": "F6SmallBlockTokenCapacity.TokenRun.SMALL_BLOCK_TOKEN_CAPACITIES",
+      "role": "bridge",
+      "note": "Lemma 2.2 capacities (token model)"
+    },
+    {
+      "module": "StableMarriageF6.F6SmallBlockTokenCapacity",
+      "declaration": "F6SmallBlockTokenCapacity.TokenRun.SIX_SITE_INCIDENCE_OPTIONAL",
+      "role": "bridge",
+      "note": "Cor 2.4 (token model)"
+    },
+    {
+      "module": "F6Package.Execution",
+      "declaration": "F6Package.hmin_of_execution",
+      "role": "bridge"
+    },
+    {
+      "module": "F6Package.Execution",
+      "declaration": "F6Package.hcap2_of_execution",
+      "role": "bridge"
+    },
+    {
+      "module": "F6Package.Execution",
+      "declaration": "F6Package.hcap3_of_execution",
+      "role": "bridge"
+    },
+    {
+      "module": "F6Package.Execution",
+      "declaration": "F6Package.card_le_15_of_execution",
+      "role": "bridge"
+    },
+    {
+      "module": "F6Package.Layered",
+      "declaration": "F6Package.layered_widthLE3",
+      "role": "corollary",
+      "note": "Prop 4.9 / Sec. 6"
+    },
+    {
+      "module": "F6Package.Layered",
+      "declaration": "F6Package.layered_A3_pos",
+      "role": "corollary",
+      "note": "Prop 4.9 / Sec. 6"
+    },
+    {
+      "module": "F6Package.Layered",
+      "declaration": "F6Package.layered_CI2",
+      "role": "corollary",
+      "note": "Prop 4.9 / Sec. 6"
+    },
+    {
+      "module": "F6Package.Layered",
+      "declaration": "F6Package.layered_totalAntichains",
+      "role": "corollary",
+      "note": "|A(P_L)| + 2 = 10 L"
+    },
+    {
+      "module": "F6Package.Layered",
+      "declaration": "F6Package.layered_five_totalAntichains",
+      "role": "corollary",
+      "note": "|A(P_5)| = 48, replaces native_decide count in RotationPoset48.lean"
+    },
+    {
+      "module": "F6Package.Forbidden",
+      "declaration": "F6Package.ci2_iff_forbidden",
+      "role": "corollary",
+      "note": "Prop 3.4"
+    },
+    {
+      "module": "F6Package.General",
+      "declaration": "F6Package.commonInc_support_budget",
+      "role": "corollary",
+      "note": "Prop 3.1, |B(Z)| <= N-3"
+    },
+    {
+      "module": "F6Package.General",
+      "declaration": "F6Package.commonInc_antichain_budget",
+      "role": "corollary",
+      "note": "Prop 3.1, width(Z) <= floor((N-3)/2) in the form 2|s|+3 <= N"
+    },
+    {
+      "module": "F6Package.General",
+      "declaration": "F6Package.commonInc_card_budget",
+      "role": "corollary",
+      "note": "Prop 3.1, |Z| <= C(N-3,2) (uses HEXEC)"
+    },
+    {
+      "module": "Solution",
+      "declaration": "StableMarriageF6Order.exists_profile_with_48_stable_matchings",
+      "role": "headline",
+      "note": "Palomar Challenge theorem 1: unconditional lower bound f(6)>=48 (DS_3), kernel decide"
+    },
+    {
+      "module": "Solution",
+      "declaration": "StableMarriageF6Order.execution_totalAntichains_le_48",
+      "role": "headline",
+      "note": "Palomar Challenge theorem 2: restated self-contained form of F6Package.execution_totalAntichains_le_48"
+    },
+    {
+      "module": "F6Package.LowerBoundDS3",
+      "declaration": "F6Package.LowerBound.ds3_raw",
+      "role": "core",
+      "note": "raw lower-bound statement used by Solution"
+    }
+  ],
+  "reviewer_check": "Lean/Audit/ReviewerCheck.lean",
+  "toolchain": "leanprover/lean4:v4.27.0",
+  "mathlib": "v4.27.0 (rev a3a10db0e9d66acbebf76c5e6a135066525ac900, pinned in lake-manifest.json)"
+}
