@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
-# formalization.yaml v0.4. Values marked TODO_USER are to be filled in by the author before submission.
+# formalization.yaml v0.4.
 version: "v0.4"
 
 project:
@@ -140,8 +140,8 @@ fidelity:
     No other known divergences from the manuscript.
 
 review:
-  status: "TODO_USER: the author has not yet read the Challenge line by line. The three definitions are textually identical to those of the author's earlier Challenge, which on 2026-12-10 was read against the manuscript by an independent AI review (a Claude Sonnet model; report in verification/CHALLENGE_REVIEW_v02_KO.md, no critical problem). The theorem statement of this Challenge was not part of that review."
-  reviewers: ["TODO_USER"]
+  status: "self-assessed; on 2026-12-11 the author read the Challenge (three definitions and the single theorem) together with a line-by-line plain-language explanation of each declaration prepared by the AI agent, and confirmed that it states f(6) = 48 for strict complete preferences. The three definitions are textually identical to those of the author's earlier Challenge, which on 2026-12-10 was also read against the manuscript by an independent AI review (a Claude Sonnet model; report in verification/CHALLENGE_REVIEW_v02_KO.md, no critical problem)."
+  reviewers: ["Myunglae Jo (author)"]
   notes: >-
     Statement identity between the earlier Lean 4.27.0 build and the Lean 4.36.0 module build was checked for
     26 audited declarations of the frozen modules (verification/STATEMENT_DIFF_v01_v02.txt). The Challenge of
